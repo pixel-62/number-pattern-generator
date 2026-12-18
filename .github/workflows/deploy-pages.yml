@@ -1,0 +1,38 @@
+name: Build and deploy PatternLab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+      - name: Compile C to WebAssembly
+        run: |
+          mkdir -p site/wasm
+          emcc patterns.c web_api.c -O2 -std=c11 -s WASM=1 -s MODULARIZE=1 -s EXPORT_NAME=createNumberPatternModule -s EXPORTED_FUNCTIONS='["_web_generate_pattern","_web_save_pattern"]' -s EXPORTED_RUNTIME_METHODS='["ccall","FS"]' -s ALLOW_MEMORY_GROWTH=1 -o site/wasm/number_pattern.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
