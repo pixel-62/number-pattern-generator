@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>PatternLab | Number Pattern Generator</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><a class="brand" href="#"># Pattern<span>Lab</span></a><nav><a href="#terminal">Terminal</a><a href="#patterns">Patterns</a><a href="#about">Project</a></nav><a class="launch" href="#terminal">Launch terminal ↗</a></header>
+<main><section class="hero"><div><p class="eyebrow">26GE005 · C MINI PROJECT · TEAM 04</p><h1>Make patterns.<br><em>Understand loops.</em></h1><p class="lead">Ten number patterns in an interactive terminal, powered by the original C functions compiled to WebAssembly and running in your browser.</p><a class="primary" href="#terminal">Try the terminal →</a><p class="sub">● Browser-based &nbsp; · &nbsp; No sign-in required</p></div><div class="code"><small>pattern_preview.c · C / WASM</small><pre>// Floyd's triangle
+for (row = 1; row &lt;= 5; row++)
+  for (col = 1; col &lt;= row; col++)
+    print(number++);
+
+<span>1
+2  3
+4  5  6
+7  8  9  10
+11 12 13 14 15</span></pre></div></section>
+<section class="metrics"><div><b>10</b><small>Unique patterns</small></div><div><b>01–12</b><small>Custom row sizes</small></div><div><b>C → WASM</b><small>Original C engine</small></div><div><b>100%</b><small>Browser-based</small></div></section>
+<section id="terminal"><p class="eyebrow">INTERACTIVE PLAYGROUND</p><h2>Your terminal, <em>in the browser.</em></h2><p class="muted">Choose a pattern, set its size and run the compiled C engine.</p><div class="terminal"><div class="bar">● ● ● &nbsp; team04@patternlab: ~ <b id="engine">Loading C engine…</b></div><div class="termgrid"><aside><h3>PATTERN LIBRARY</h3><div id="menu"></div></aside><div class="work"><form id="form"><label>Pattern<select id="pattern"></select></label><label>Rows (1–12)<input id="rows" type="number" min="1" max="12" value="5"></label><button id="run" disabled>▶ Generate</button></form><div class="outhead">OUTPUT <span id="meta">Awaiting input</span></div><pre id="output">Your generated pattern appears here.</pre><div class="actions"><span id="message">Generate a pattern to enable saving.</span><button id="save" disabled>↓ Save .txt</button><button id="copy" disabled>Copy output</button></div></div></div></div></section>
+<section id="patterns"><p class="eyebrow">THE COLLECTION</p><h2>Ten ways to <em>think in loops.</em></h2><div id="gallery" class="gallery"></div></section>
+<section id="about" class="about"><div><p class="eyebrow">ABOUT THE PROJECT</p><h2>Small loops. <em>Big understanding.</em></h2><p class="muted">A modular C mini project demonstrating nested loops, functions, validation and file handling. The website calls the same C implementation through WebAssembly.</p><p class="tags">C · Nested loops · Functions · WebAssembly · HTML · CSS · JavaScript interface</p></div><div class="team"><h3>PROJECT TEAM · TEAM 04</h3><p>ADIBHANBOSE G <small>7376261ME105</small></p><p>ALAGARASWANTH S <small>7376261ME107</small></p><p>BHARANIDHARAN R <small>7376261ME112</small></p><small>B.E. Mechanical Engineering · Section A</small></div></section></main><footer># PatternLab <span>26GE005 · Problem Solving Using C</span><a href="#">Back to top ↑</a></footer>
+<script src="wasm/number_pattern.js"></script><script src="app.js"></script></body></html>
